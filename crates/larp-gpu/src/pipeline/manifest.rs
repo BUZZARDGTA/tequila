@@ -76,6 +76,8 @@ const RUNTIME_ONLY: &[&str] = &[
     "LARP_TEXTURE_AT_CACHE",
     "LARP_TEXHEAP_FAST_SEARCH",
     "LARP_TEXHEAP_AHEAD",
+    "LARP_ANTI_LAG",
+    "LARP_ANTILAG2",
     "LARP_CARD_HEAP_MB",
     "LARP_TEX_BLOCK_MB",
     "LARP_RECORD_PRIORITY",
@@ -1758,7 +1760,7 @@ mod tests {
             "LARP_DIV4_PATCH", "LARP_FAST_TANF", "LARP_ANIM_LPT_PRIO", "LARP_STREAM_BIT_TEST_OR",
             "LARP_RECORD_POOL",
             "LARP_PARALLEL_HEAP_PASS", "LARP_HEAP_PASS_TRACE_MS", "LARP_DESC_LEND", "LARP_DESC_WAIT_MS",
-            "LARP_DESC_HOLD",
+            "LARP_DESC_HOLD", "LARP_ANTI_LAG", "LARP_ANTILAG2",
         ] {
             let entries = with(key).unwrap_or_else(|| panic!("{key} invalidated the manifest"));
             assert_eq!(entries.get(&name(1)), Some(&name(2)));
@@ -1824,7 +1826,7 @@ mod tests {
             "LARP_AUDIO_PACER_HIRES", "LARP_JOB_FUTEX", "LARP_TTAS_SPINFIX", "LARP_JOIN_WAKE",
             "LARP_JOINWAKE_5DF640", "LARP_PHASE_AWARE_SPIN", "LARP_SYSDEP_LINKED_RECHECK",
             "LARP_PARALLEL_HEAP_PASS", "LARP_HEAP_PASS_TRACE_MS", "LARP_DESC_LEND", "LARP_DESC_WAIT_MS",
-            "LARP_DESC_HOLD",
+            "LARP_DESC_HOLD", "LARP_ANTI_LAG", "LARP_ANTILAG2",
         ] {
             assert!(RUNTIME_ONLY.contains(&knob), "{knob} must be runtime-only");
         }
